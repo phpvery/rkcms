@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f14">
+<title>{block name="title"}{$site_name}{/block}</title>
+<meta name="description" content="{block name='desc'}短剧在线观看，更新快、播放稳。{/block}">
+<link rel="stylesheet" href="{:theme_asset('css/site.css')}">
+  <link rel="stylesheet" href="{:theme_asset('css/plugin.css')}">
+{:hook('layout.head')}
+{block name="head"}{/block}
+</head>
+<body>
+
+<header class="hd">
+  <a class="logo" href="{:duanju_url('/')}">{$site_name}</a>
+  <nav class="hd-nav">
+    {volist name="nav_cats" id="c"}
+    <a href="{:duanju_url('/list/'.$c['id'])}">{$c.name}</a>
+    {/volist}
+  </nav>
+  <form class="hd-search" action="{:duanju_url('/search')}" method="get" role="search">
+    <input type="search" name="kw" placeholder="搜剧名" maxlength="20" value="{$kw|default=''}">
+  </form>
+  <div class="hd-right">
+    {if $uid > 0}
+      <a class="pill" href="{:duanju_url('/vip')}">{$is_vip ? '会员' : '开通会员'}</a>
+      <a href="{:duanju_url('/me')}">我的</a>
+    {else /}
+      <a class="pill" href="{:duanju_url('/login')}">登录</a>
+    {/if}
+  </div>
+</header>
+
+<main class="wrap">
+{block name="main"}{/block}
+</main>
+
+<footer class="ft">
+  <p>{$site_name} · 内容仅供演示</p>
+</footer>
+
+<nav class="tabbar">
+  <a href="{:duanju_url('/')}" class="{if $controller == 'Index'}on{/if}">首页</a>
+  <a href="{:duanju_url('/list')}" class="{if $controller == 'Browse'}on{/if}">全部</a>
+  <a href="{:duanju_url('/vip')}" class="{if $controller == 'Recharge'}on{/if}">会员</a>
+  <a href="{:duanju_url($uid > 0 ? '/me' : '/login')}">我的</a>
+</nav>
+
+{block name="script"}{/block}
+{:hook('layout.footer')}
+</body>
+</html>

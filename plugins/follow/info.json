@@ -1,0 +1,11 @@
+{
+  "name": "follow",
+  "title": "追更",
+  "version": "1.0.0",
+  "author": "duanju",
+  "description": "详情页「追更」按钮 + 个人中心「我的追更」列表，按剧集最近更新时间排序，方便看更新。数据表 dj_follow。",
+  "hooks": {
+    "drama.actions": ["plugins\\follow\\Plugin::actions"],
+    "account.sections": ["plugins\\follow\\Plugin::section"]
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2030"/>
+      <stop offset="1" stop-color="#2b1620"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#g)"/>
+  <circle cx="150" cy="168" r="46" fill="none" stroke="#4d5566" stroke-width="2"/>
+  <path d="M138 146 L170 168 L138 190 Z" fill="#4d5566"/>
+  <text x="150" y="252" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5d6478">封面待上传</text>
+</svg>

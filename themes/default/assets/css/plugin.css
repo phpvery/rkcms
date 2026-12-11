@@ -1,0 +1,3 @@
+/* 插件按钮：收藏 / 追更（插件自带片段，无 JS 依赖） */
+.pj-acts { display: inline-block; margin-right: 8px; }
+.pj-acts .pj-btn.on { border-color: var(--accent); color: var(--accent); background: rgba(255, 61, 90, .08); }

@@ -1,0 +1,9 @@
+#!/usr/bin/env php
+<?php
+namespace think;
+
+// 命令行入口
+require __DIR__ . '/vendor/autoload.php';
+
+// 执行控制台应用
+(new App())->console->run();

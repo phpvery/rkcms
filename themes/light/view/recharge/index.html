@@ -1,0 +1,68 @@
+{extend name="layout" /}
+
+{block name="title"}会员充值 · {$site_name}{/block}
+
+{block name="main"}
+<section class="vip-hero">
+  <h1>开通会员</h1>
+  <p class="muted">
+    {if $uid > 0}当前状态：{$vip_text}{else /}登录后可查看会员状态{/if}
+  </p>
+</section>
+
+<div class="plans">
+  <div class="plan">
+    <h3>月卡</h3>
+    <p class="plan-days">30 天</p>
+    <p class="tiny">适合先看一部</p>
+  </div>
+  <div class="plan hot">
+    <h3>年卡</h3>
+    <p class="plan-days">365 天</p>
+    <p class="tiny">平均每天更划算</p>
+  </div>
+  <div class="plan">
+    <h3>永久卡</h3>
+    <p class="plan-days">永久</p>
+    <p class="tiny">一次开通，长期有效</p>
+  </div>
+</div>
+
+{if $msg}
+  <p class="{if $ok}ok{else /}alert{/if}">{$msg}</p>
+{/if}
+
+{if $uid > 0}
+<form class="form" method="post" action="{:duanju_url('/vip/redeem')}">
+  <label>卡号
+    <input type="text" name="card_no" maxlength="32" autocomplete="off" spellcheck="false" placeholder="输入卡号即可兑换" required>
+  </label>
+  <button class="btn primary" type="submit">立即兑换</button>
+</form>
+<p class="tiny">卡号由客服发放，一张卡只能兑换一次。兑换后会员时长可叠加。</p>
+
+<section class="sec">
+  <header class="sec-hd"><h2>充值记录</h2><span class="tiny">最近 20 条</span></header>
+  {if empty($logs)}
+    <p class="empty">还没有充值记录</p>
+  {else /}
+  <ul class="rlog">
+    {volist name="logs" id="r"}
+    <li>
+      <div class="rlog-l">
+        <b>{$r.type_text}</b>
+        <span>{$r.card_no}</span>
+      </div>
+      <div class="rlog-r">
+        <span>{$r.amount_text}</span>
+        <time class="muted">{$r.time_text}</time>
+      </div>
+    </li>
+    {/volist}
+  </ul>
+  {/if}
+</section>
+{else /}
+<a class="btn primary block" href="{:duanju_url('/login', ['back' => '/vip'])}">登录后兑换</a>
+{/if}
+{/block}

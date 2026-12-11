@@ -1,0 +1,20 @@
+<section class="sec">
+  <header class="sec-hd"><h2>我的收藏</h2><span class="muted">共 {$total} 部</span></header>
+  {if empty($rows)}
+    <p class="empty">还没有收藏，去详情页点「收藏」吧</p>
+  {else /}
+  <ul class="hlist">
+    {volist name="rows" id="vo"}
+    <li>
+      <a href="{:duanju_url('/drama/'.$vo['id'])}">
+        <img src="{:cover_url($vo['cover'])}" alt="{$vo.title}" width="60" height="80" loading="lazy">
+        <div class="h-info">
+          <p>{$vo.title}</p>
+          <span class="muted">{$vo.total_ep} 集</span>
+        </div>
+      </a>
+    </li>
+    {/volist}
+  </ul>
+  {/if}
+</section>

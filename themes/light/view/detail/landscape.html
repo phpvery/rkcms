@@ -1,0 +1,56 @@
+{extend name="layout" /}
+
+{block name="title"}{$drama.title} · {$site_name}{/block}
+{block name="desc"}{$drama.subtitle|default=$drama.title}{/block}
+
+{block name="main"}
+<div class="hhero">
+  <img class="hhero-bg" src="{:cover_url($drama['cover'])}" alt="{$drama.title}">
+  <div class="hinfo">
+    <h1>{$drama.title}</h1>
+    {if $drama['subtitle']}<p class="sub">{$drama.subtitle}</p>{/if}
+    <p class="meta">
+      {$drama.total_ep} 集
+      {if $drama['is_vip']} · 会员专享{else /} · 免费观看{/if}
+      · {$drama.views} 次播放
+    </p>
+    <div class="acts">
+      <a class="btn primary" href="{:duanju_url('/play/'.$drama['id'].'/1')}">立即播放</a>
+      {if $drama['is_vip'] && !$is_vip}
+        <a class="btn" href="{:duanju_url('/vip')}">开通会员</a>
+      {/if}
+      {:hook('drama.actions', $drama)}
+    </div>
+  </div>
+</div>
+
+{if $drama['intro']}
+<section class="sec">
+  <header class="sec-hd"><h2>剧情简介</h2></header>
+  <p class="intro-h">{$drama.intro}</p>
+</section>
+{/if}
+
+<section class="sec">
+  <header class="sec-hd">
+    <h2>选集</h2>
+    <span class="muted">共 {$drama.total_ep} 集</span>
+  </header>
+  <div class="eps-grid">
+    {volist name="episodes" id="ep"}
+    <a class="ep-item{if !$ep['free']} lock{/if}"
+       href="{:duanju_url('/play/'.$drama['id'].'/'.$ep['ep_no'])}"
+       title="{$ep.title}">{$ep.ep_no}{if !$ep['free']}<i>VIP</i>{/if}</a>
+    {/volist}
+  </div>
+</section>
+
+{if $related}
+<section class="sec">
+  <header class="sec-hd"><h2>相关推荐</h2></header>
+  <div class="grid-h">
+    {volist name="related" id="vo"}{include file="public/card_landscape" /}{/volist}
+  </div>
+</section>
+{/if}
+{/block}

@@ -1,0 +1,11 @@
+{
+  "name": "favorite",
+  "title": "会员收藏",
+  "version": "1.0.0",
+  "author": "duanju",
+  "description": "详情页「收藏」按钮 + 个人中心「我的收藏」列表。数据表 dj_favorite，依赖已登录会员。",
+  "hooks": {
+    "drama.actions": ["plugins\\favorite\\Plugin::actions"],
+    "account.sections": ["plugins\\favorite\\Plugin::section"]
+  }
+}

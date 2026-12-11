@@ -1,0 +1,44 @@
+{extend name="layout" /}
+
+{block name="title"}我的 · {$site_name}{/block}
+
+{block name="main"}
+<section class="me-hd">
+  <div class="avatar">{$user.nickname|mb_substr=0,1}</div>
+  <div class="me-meta">
+    <h1>{$user.nickname}</h1>
+    <p class="muted">@{$user.username}</p>
+  </div>
+</section>
+
+<div class="me-vip">
+  <span>会员状态</span>
+  <strong>{$vip_text}</strong>
+  <a class="btn small" href="{:duanju_url('/vip')}">充值</a>
+</div>
+
+<section class="sec">
+  <header class="sec-hd"><h2>最近观看</h2></header>
+  {if empty($history)}
+    <p class="empty">还没有观看记录</p>
+  {else /}
+  <ul class="hlist">
+    {volist name="history" id="h"}
+    <li>
+      <a href="{:duanju_url('/play/'.$h['id'].'/'.$h['ep_no'])}">
+        <img src="{:cover_url($h['cover'])}" alt="{$h.title}" width="60" height="80" loading="lazy">
+        <div class="h-info">
+          <p>{$h.title}</p>
+          <span class="muted">看到第 {$h.ep_no} 集</span>
+        </div>
+      </a>
+    </li>
+    {/volist}
+  </ul>
+  {/if}
+</section>
+
+{:hook('account.sections', $user)}
+
+<a class="btn block" href="{:duanju_url('/logout')}">退出登录</a>
+{/block}

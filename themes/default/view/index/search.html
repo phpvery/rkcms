@@ -1,0 +1,24 @@
+{extend name="layout" /}
+
+{block name="title"}{if empty($kw)}搜索 · {$site_name}{else /}搜索：{$kw} · {$site_name}{/if}{/block}
+
+{block name="main"}
+<section class="sec">
+  <header class="sec-hd">
+    <h2>{if empty($kw)}搜索短剧{else /}“{$kw}”的搜索结果{/if}</h2>
+    {if !empty($list)}<p class="sec-sub">共 {$list|count} 部</p>{/if}
+  </header>
+
+  {if empty($kw)}
+    <p class="empty">输入剧名开始搜索</p>
+  {elseif empty($list)}
+    <p class="empty">没有找到相关短剧，换个关键词试试</p>
+  {else /}
+    <div class="grid">
+      {volist name="list" id="vo"}
+        {include file="public/card" /}
+      {/volist}
+    </div>
+  {/if}
+</section>
+{/block}

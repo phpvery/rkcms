@@ -1,0 +1,8 @@
+<a class="card" href="{:duanju_url('/drama/'.$vo['id'])}">
+  <div class="card-pic">
+    <img src="{:cover_url($vo['cover'])}" alt="{$vo.title}" loading="lazy" width="300" height="400">
+    {if $vo['is_vip']}<span class="badge">VIP</span>{/if}
+    <span class="eps">{$vo.total_ep}集</span>
+  </div>
+  <p class="card-title">{$vo.title}</p>
+</a>

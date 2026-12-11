@@ -1,0 +1,8 @@
+{
+  "name": "locoy",
+  "title": "火车头采集入库",
+  "version": "1.0.0",
+  "author": "duanju",
+  "description": "接收火车头采集器（LocoySpider）POST 数据，按标题自动新增/更新短剧和分集。接口 /api/locoy，Token 与默认分类在后台「系统配置 → 采集配置」设置，日志在 plugins/locoy/log/。",
+  "hooks": {}
+}

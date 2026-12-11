@@ -1,0 +1,10 @@
+{
+  "name": "footercode",
+  "title": "尾部代码",
+  "version": "1.0.0",
+  "author": "duanju",
+  "description": "向全站页面底部注入自定义代码（HTML/JS/统计脚本等）。内容存 plugins/footercode/data.json，可在后台 常规管理 → 尾部代码 里直接编辑，保存后前台立即生效。",
+  "hooks": {
+    "layout.footer": ["plugins\\footercode\\Plugin::footer"]
+  }
+}

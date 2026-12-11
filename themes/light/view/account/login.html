@@ -1,0 +1,58 @@
+{extend name="layout" /}
+
+{block name="title"}登录 · {$site_name}{/block}
+
+{block name="main"}
+<div class="form-wrap">
+  <h1 class="form-title">会员登录</h1>
+
+  {if !empty($error)}<p class="alert">{$error}</p>{/if}
+
+  <div class="tabs">
+    <button type="button" class="tab on" data-target="f-login">登录</button>
+    <button type="button" class="tab" data-target="f-reg">注册</button>
+  </div>
+
+  <form id="f-login" class="form" method="post" action="{:duanju_url('/login')}">
+    <input type="hidden" name="back" value="{$back|default=''}">
+    <label>账号<input type="text" name="username" maxlength="20" autocomplete="username" spellcheck="false" required></label>
+    <label>密码<input type="password" name="password" autocomplete="current-password" required></label>
+    {if !empty($captcha)}
+    <label>验证码
+      <span class="captcha-row">
+        <input type="text" name="captcha" maxlength="4" autocomplete="off" required>
+        <img class="captcha-img" src="{:duanju_url('/captcha')}?t={:time()}" alt="验证码" title="点击刷新" onclick="this.src='{:duanju_url('/captcha')}?t='+Date.now()">
+      </span>
+    </label>
+    {/if}
+    <button class="btn primary" type="submit">登录</button>
+  </form>
+
+  <form id="f-reg" class="form hide" method="post" action="{:duanju_url('/register')}">
+    <label>账号<input type="text" name="username" maxlength="20" autocomplete="username" spellcheck="false" pattern="[A-Za-z0-9_]{3,20}" title="字母、数字、下划线，3-20 位" required></label>
+    <label>设置密码<input type="password" name="password" minlength="6" autocomplete="new-password" required></label>
+    <label>确认密码<input type="password" name="password_confirm" minlength="6" autocomplete="new-password" required></label>
+    {if !empty($captcha_register)}
+    <label>验证码
+      <span class="captcha-row">
+        <input type="text" name="captcha" maxlength="4" autocomplete="off" required>
+        <img class="captcha-img" src="{:duanju_url('/captcha')}?t={:time()}" alt="验证码" title="点击刷新" onclick="this.src='{:duanju_url('/captcha')}?t='+Date.now()">
+      </span>
+    </label>
+    {/if}
+    <button class="btn primary" type="submit">注册并登录</button>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
+      t.classList.add('on');
+      var id = t.dataset.target;
+      document.getElementById('f-login').classList.toggle('hide', id !== 'f-login');
+      document.getElementById('f-reg').classList.toggle('hide', id !== 'f-reg');
+    });
+  });
+</script>
+{/block}

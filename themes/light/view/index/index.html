@@ -1,0 +1,41 @@
+{extend name="layout" /}
+
+{block name="title"}{$site_name} · 短剧在线观看{/block}
+{block name="desc"}每日更新竖屏短剧，都市、古装、悬疑、甜宠全覆盖，会员畅看全集。{/block}
+
+{block name="main"}
+<section class="hero">
+  <h1>今天看点什么</h1>
+  <p>每日更新 · 竖屏短剧 · 会员畅看全集</p>
+</section>
+
+<nav class="chips">
+  <a class="chip on" href="{:duanju_url('/list')}">全部</a>
+  {volist name="cats" id="c"}
+  <a class="chip" href="{:duanju_url('/list/'.$c['id'])}">{$c.name}</a>
+  {/volist}
+</nav>
+
+<section class="sec">
+  <header class="sec-hd">
+    <h2>最新更新</h2>
+    <a href="{:duanju_url('/list')}">全部</a>
+  </header>
+  <div class="grid">
+    {volist name="latest" id="vo"}
+      {include file="public/card" /}
+    {/volist}
+  </div>
+</section>
+
+<section class="sec">
+  <header class="sec-hd">
+    <h2>热播榜</h2>
+  </header>
+  <div class="grid">
+    {volist name="hot" id="vo"}
+      {include file="public/card" /}
+    {/volist}
+  </div>
+</section>
+{/block}

@@ -1,0 +1,31 @@
+{extend name="layout" /}
+
+{block name="title"}{$cat['name']|default='全部短剧'} · {$site_name}{/block}
+
+{block name="main"}
+<section class="sec">
+  <header class="sec-hd">
+    <h2>{$cat['name']|default='全部短剧'}</h2>
+  </header>
+
+  {if empty($list)}
+    <p class="empty">这里还没有内容</p>
+  {else /}
+  <div class="grid">
+    {volist name="list" id="vo"}
+      {include file="public/card" /}
+    {/volist}
+  </div>
+
+  <nav class="pager">
+    {if $has_prev}
+      <a href="{:duanju_url('/list/'.$cid, ['page' => $page - 1])}">上一页</a>
+    {/if}
+    <span>第 {$page} 页</span>
+    {if $has_next}
+      <a href="{:duanju_url('/list/'.$cid, ['page' => $page + 1])}">下一页</a>
+    {/if}
+  </nav>
+  {/if}
+</section>
+{/block}
